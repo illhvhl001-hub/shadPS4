@@ -157,6 +157,9 @@ jobs:
         with:
           arch: x64
 
+      - name: Install LLVM (Clang 22+)
+        run: winget install --id LLVM.LLVM --exact --accept-source-agreements --accept-package-agreements --silent
+
       - name: Cache CMake Configuration
         uses: actions/cache@v5
         env:
@@ -178,6 +181,9 @@ jobs:
 
       - name: Print CPU Info
         run: bash -c "cat /proc/cpuinfo"
+
+      - name: Add LLVM to PATH
+        run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files\LLVM\bin"
 
       - name: Configure CMake
         run: cmake --fresh -G Ninja -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DCMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE=ON -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
